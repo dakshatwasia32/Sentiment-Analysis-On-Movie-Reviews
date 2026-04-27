@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data.movie_name }} - Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Back Header -->
+        <header class="page-header">
+            <a href="/" class="back-btn"><i class="fas fa-arrow-left"></i> New Analysis</a>
+            <h1>{{ data.movie_name }}</h1>
+            <div class="stats-row">
+                <span class="stat"><i class="fas fa-comments"></i> {{ data.total_reviews }} Reviews</span>
+                <span class="stat avg-score">{{ "%.1f"|format((data.overall_percentages.Excellent + data.overall_percentages.Good)/2) }}% Positive</span>
+            </div>
+        </header>
+
+        <!-- Main Chart -->
+        <main class="chart-section">
+            <canvas id="sentimentChart"></canvas>
+        </main>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <a href="/detailed/{{ request.view_args.task_id }}" class="btn-primary">
+                <i class="fas fa-table"></i> Detailed Website Breakdown
+            </a>
+            <button onclick="analyzeAgain()" class="btn-secondary">
+                <i class="fas fa-redo"></i> Analyze Another
+            </button>
+        </div>
+
+        <!-- Quick Stats -->
+        <section class="quick-stats">
+            <h3>Quick Breakdown</h3>
+            <div class="stats-grid">
+                {% for sentiment, percentage in data.overall_percentages.items() %}
+                <div class="stat-card {{ sentiment|lower|replace(' ', '-') }}">
+                    <div class="stat-value">{{ "%.0f"|format(percentage) }}%</div>
+                    <div class="stat-label">{{ sentiment }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Pie Chart Data
+        const ctx = document.getElementById('sentimentChart').getContext('2d');
+        const data = {{ data.overall_percentages|tojson }};
+        
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: Object.keys(data),
+                datasets: [{
+                    data: Object.values(data),
+                    backgroundColor: [
+                        '#10b981', '#34d399', '#f59e0b', 
+                        '#6b7280', '#f87171', '#dc2626'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    title: { display: true, text: 'Sentiment Distribution' }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

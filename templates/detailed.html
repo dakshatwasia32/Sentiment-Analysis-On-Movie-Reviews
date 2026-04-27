@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data.movie_name }} - Detailed Breakdown</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <a href="/results/{{ request.view_args.task_id }}" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Results
+            </a>
+            <h1><i class="fas fa-table"></i> Website Breakdown</h1>
+            <div class="stats-row">
+                <span class="stat"><i class="fas fa-globe"></i> 10 Websites</span>
+                <span class="stat"><i class="fas fa-comments"></i> {{ data.total_reviews }} Total Reviews</span>
+            </div>
+        </header>
+
+        <!-- Website Cards Grid -->
+        <main class="websites-grid">
+            {% for website, stats in data.website_stats.items() %}
+            <div class="website-card">
+                <div class="website-header">
+                    <h3>{{ website }}</h3>
+                    <div class="review-count">
+                        <i class="fas fa-comments"></i> {{ stats.count }} reviews
+                    </div>
+                </div>
+
+                <!-- Sentiment Bars -->
+                <div class="sentiment-bars">
+                    {% for sentiment, percentage in stats.percentages.items() %}
+                    <div class="sentiment-row">
+                        <span class="sentiment-label {{ sentiment|lower|replace(' ', '-') }}">
+                            {{ sentiment }}
+                        </span>
+                        <div class="bar-container">
+                            <div class="bar-fill {{ sentiment|lower|replace(' ', '-') }}" 
+                                 style="width: {{ percentage }}%">
+                                <span>{{ "%.0f"|format(percentage) }}%</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </main>
+
+        <!-- Sample Reviews -->
+        <section class="sample-reviews">
+            <h3><i class="fas fa-quote-left"></i> Sample Reviews</h3>
+            <div class="reviews-grid">
+                {% for review in data.sample_reviews %}
+                <div class="review-card">
+                    <div class="review-meta">
+                        <span class="source">{{ review.source }}</span>
+                        <span class="sentiment-badge {{ review.sentiment|lower|replace(' ', '-') }}">
+                            {{ review.sentiment }}
+                        </span>
+                    </div>
+                    <p>"{{ review.text[:150] }}..."</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</body>
+</html>

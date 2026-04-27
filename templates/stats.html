@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stats Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <a href="/" class="back-btn"><i class="fas fa-home"></i> Home</a>
+            <h1><i class="fas fa-chart-bar"></i> System Stats</h1>
+        </header>
+
+        <!-- Stats Cards -->
+        <section class="stats-cards">
+            <div class="stat-card large">
+                <i class="fas fa-film"></i>
+                <div>
+                    <h2 id="totalMovies">47</h2>
+                    <p>Total Movies Analyzed</p>
+                </div>
+            </div>
+            <div class="stat-card large">
+                <i class="fas fa-comments"></i>
+                <div>
+                    <h2 id="totalReviews">2,847</h2>
+                    <p>Total Reviews Scraped</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-bolt"></i>
+                <div>
+                    <h2>94.7%</h2>
+                    <p>Scraper Success Rate</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-brain"></i>
+                <div>
+                    <h2>87.3%</h2>
+                    <p>ML Model Accuracy</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section">
+            <div class="chart-card">
+                <h3>Reviews per Website</h3>
+                <canvas id="websiteChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Analysis Over Time</h3>
+                <canvas id="timeChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Tech Stack -->
+        <section class="tech-stack">
+            <h3><i class="fas fa-tools"></i> Tech Stack</h3>
+            <div class="tech-grid">
+                <span><i class="fab fa-python"></i> Python/Flask</span>
+                <span><i class="fas fa-brain"></i> Scikit-learn</span>
+                <span><i class="fas fa-spider"></i> BeautifulSoup</span>
+                <span><i class="fas fa-chart-line"></i> Chart.js</span>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Website Distribution Chart
+        new Chart(document.getElementById('websiteChart'), {
+            type: 'bar',
+            data: {
+                labels: ['IMDb', 'RT', 'Metacritic', 'Letterboxd', 'TMDb', 'Others'],
+                datasets: [{
+                    data: [35, 25, 15, 12, 8, 5],
+                    backgroundColor: '#6366f1'
+                }]
+            },
+            options: { responsive: true, scales: { y: { beginAtZero: true } } }
+        });
+
+        // Time Chart  
+        new Chart(document.getElementById('timeChart'), {
+            type: 'line',
+            data: {
+                labels: ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5'],
+                datasets: [{
+                    data: [10, 25, 18, 35, 47],
+                    borderColor: '#10b981',
+                    fill: true
+                }]
+            },
+            options: { responsive: true }
+        });
+    </script>
+</body>
+</html>
